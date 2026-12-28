@@ -9,51 +9,34 @@
 int main(void)
 {
 	int count;
-	unsigned long f1 = 1;
-	unsigned long f2 = 2;
+	unsigned long f1 = 1, f2 = 2, next;
+	unsigned long f1_h, f1_t, f2_h, f2_t, h, t;
 	unsigned long scale = 1000000000UL;
-	unsigned long f1_head = 0;
-	unsigned long f1_tail = 0;
-	unsigned long f2_head = 0;
-	unsigned long f2_tail = 0;
-	unsigned long sum_head;
-	unsigned long sum_tail;
 
 	printf("%lu, %lu", f1, f2);
-	for (count = 3; count <= 98; count++)
+	for (count = 3; count <= 91; count++)
 	{
-		if (f2_head == 0 && (f1 + f2) < scale)
-		{
-			sum_tail = f1 + f2;
-			printf(", %lu", sum_tail);
-			f1 = f2;
-			f2 = sum_tail;
-			if (count == 46)
-			{
-				f1_head = f1 / scale;
-				f1_tail = f1 % scale;
-				f2_head = f2 / scale;
-				f2_tail = f2 % scale;
-			}
-		}
-		else
-		{
-			if (f1_head == 0 && f2_head == 0 && f1_tail == 0 && f2_tail == 0)
-			{
-				f1_head = f1 / scale;
-				f1_tail = f1 % scale;
-				f2_head = f2 / scale;
-				f2_tail = f2 % scale;
-			}
-			sum_tail = f1_tail + f2_tail;
-			sum_head = f1_head + f2_head + (sum_tail / scale);
-			sum_tail %= scale;
-			printf(", %lu%09lu", sum_head, sum_tail);
-			f1_head = f2_head;
-			f1_tail = f2_tail;
-			f2_head = sum_head;
-			f2_tail = sum_tail;
-		}
+		next = f1 + f2;
+		printf(", %lu", next);
+		f1 = f2;
+		f2 = next;
+	}
+
+	f1_h = f1 / scale;
+	f1_t = f1 % scale;
+	f2_h = f2 / scale;
+	f2_t = f2 % scale;
+
+	for (; count <= 98; count++)
+	{
+		t = f1_t + f2_t;
+		h = f1_h + f2_h + (t / scale);
+		t %= scale;
+		printf(", %lu%09lu", h, t);
+		f1_h = f2_h;
+		f1_t = f2_t;
+		f2_h = h;
+		f2_t = t;
 	}
 	printf("\n");
 
