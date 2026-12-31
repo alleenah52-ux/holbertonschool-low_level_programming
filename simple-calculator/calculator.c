@@ -1,13 +1,14 @@
 #include <stdio.h>
 
 /**
- * main - Entry point for the simple calculator with menu loop
+ * main - Entry point for the simple calculator with addition
  *
  * Return: Always 0 (Success)
  */
 int main(void)
 {
 	int choice;
+	int a, b;
 
 	do {
 		printf("Simple Calculator\n");
@@ -23,7 +24,21 @@ int main(void)
 			return (1);
 		}
 
-		if (choice == 0)
+		if (choice == 1)
+		{
+			printf("A: ");
+			if (scanf("%d", &a) != 1)
+			{
+				return (1);
+			}
+			printf("B: ");
+			if (scanf("%d", &b) != 1)
+			{
+				return (1);
+			}
+			printf("Result: %d\n", a + b);
+		}
+		else if (choice == 0)
 		{
 			printf("Bye!\n");
 		}
